@@ -1,5 +1,7 @@
 # dsh-speak-up-vital（主动搭话 · 生命体征分支）
 
+仓库：https://github.com/awanderindreams/dsh-speak-up-vital
+
 > **这是个人分支。** 在 dsh-speak-up 的基础上加了一层「生命体征」（余额、代谢、情绪 → 开口概率），
 > 另外加了两条**默认关着**的开关。上游项目是 [Yuuyuko-uu/dsh-speak-up](https://github.com/Yuuyuko-uu/dsh-speak-up)，MIT，版权归原作者。
 
