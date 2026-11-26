@@ -1,0 +1,48 @@
+{
+  "name": "dsh-speak-up-vital",
+  "version": "0.3.1",
+  "description": "主动搭话 + 生命体征（个人分支）：没人在跟她说话时自己起话头；把余额/代谢/情绪折算成「值不值得开口」。默认不注入\"这是你自己念头\"的框，也不启用\"救命唤醒\"——两个开关都在设置里，自己决定开不开。",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "initiative",
+    "proactive",
+    "ai-companion"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/你的用户名/dsh-speak-up-vital.git"
+  },
+  "main": "lib/host-030.js",
+  "exports": {
+    ".": "./lib/host-030.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "tests",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "sync-install.cjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  }
+}
