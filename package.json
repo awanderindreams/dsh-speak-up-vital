@@ -13,7 +13,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/你的用户名/dsh-speak-up-vital.git"
+    "url": "git+https://github.com/awanderindreams/dsh-speak-up-vital.git"
   },
   "main": "lib/host-030.js",
   "exports": {
