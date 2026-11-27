@@ -1,3 +1,11 @@
+## 0.3.3 — 2026-11-27
+
+**把还写着上游包名的地方改干净**
+
+- 🐛 设置页「检查更新」给的命令是 `remove dsh-speak-up` / `add dsh-speak-up`，装了这个分支的人照做会把上游包删掉、装回上游。
+- 🐛 README 安装段还写着 `github:Yuuyuko-uu/dsh-speak-up` 和 `node_modules\dsh-speak-up\`。
+- ✅ 全部改成 `dsh-speak-up-vital`；另在 README 里加一句：**不要和上游同时装**（两条插件抢同一组 `/dsh-speak-up/*` 路由和同一份配置文件）。
+
 ## 0.3.2 — 2026-11-27
 
 **修：装到别的机器上启动会报 `dsh-speak-up-vital: import failed`**

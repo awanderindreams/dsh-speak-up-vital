@@ -53,13 +53,13 @@
 打开 **设置 → 插件 → 安装**，把这一行填进去：
 
 ```
-github:Yuuyuko-uu/dsh-speak-up
+github:awanderindreams/dsh-speak-up-vital
 ```
 
 或者命令行（`--profile` 照你平时那个写；桌面端一般是 `desktop`、网页端是 `web`）：
 
 ```bash
-dsh plugin --profile desktop add github:Yuuyuko-uu/dsh-speak-up
+dsh plugin --profile desktop add github:awanderindreams/dsh-speak-up-vital
 ```
 
 装完**重启一次 DSH**，然后去 **设置 → 主动搭话** 看一眼在不在。
@@ -69,8 +69,8 @@ dsh plugin --profile desktop add github:Yuuyuko-uu/dsh-speak-up
 ### 二、手动装（没有 `dsh` 命令、或者装不动的时候）
 
 1. 把这个文件夹放到 profile 能找到的地方：
-   `%USERPROFILE%\.dsh\profiles\<profile>\node_modules\dsh-speak-up\`
-2. 在 profile 的 `package.json` 里，把 `dsh-speak-up` 加进 `dsh.profile.bundles` 数组；
+   `%USERPROFILE%\.dsh\profiles\<profile>\node_modules\dsh-speak-up-vital\`
+2. 在 profile 的 `package.json` 里，把 `dsh-speak-up-vital` 加进 `dsh.profile.bundles` 数组；
 3. `cordis.patch.yml` 里那一行会把它插进 loader（`id: speak-up`）；
 4. **重启 DSH**。
 
@@ -141,7 +141,7 @@ dsh plugin --profile desktop add github:Yuuyuko-uu/dsh-speak-up
 
 ```bash
 dsh plugin --profile desktop remove dsh-speak-up
-dsh plugin --profile desktop add github:Yuuyuko-uu/dsh-speak-up
+dsh plugin --profile desktop add github:awanderindreams/dsh-speak-up-vital
 ```
 
 > ⚠️ **必须先卸再装**：直接装可能拿到缓存里的旧副本，装完还是老的。
