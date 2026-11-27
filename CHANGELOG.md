@@ -1,3 +1,10 @@
+## 0.3.2 — 2026-11-27
+
+**修：装到别的机器上启动会报 `dsh-speak-up-vital: import failed`**
+
+- 🐛 网页半边 `lib/client.js` 里写死的模块 id 还是上游的 `dsh-speak-up`，包名改了之后加载器找不到这个模块，整条 web boot 挂在启动页。
+- ✅ 改成 `dsh-speak-up-vital`，与包名一致。
+
 ## 0.3.1 — 2026-11-26
 
 **适配心情挂件（dsh-feiyu-mood）**
