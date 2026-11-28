@@ -108,7 +108,7 @@ const 她说话 = (多久以前毫秒 = 0) =>
   事件.get('session/event').forEach((cb) => cb({ id: 'sess-abc' }, { type: 'user/message', time: Date.now() - 多久以前毫秒, data: { source: { kind: 'user' } } }))
 
 // ---------- 基本 ----------
-报('注册了 7 条路由（state/save/roll/new-session/update/vital/mood）', 路由.size === 7, [...路由.keys()].join(' '))
+报('注册了 8 条路由（state/save/roll/new-session/update/vital/mood/api）', 路由.size === 8, [...路由.keys()].join(' '))
 // 铺家底：第一次起来就把目录/空账本/默认配置补齐（只补空的，不动已有的）
 {
   const 应当有 = [
