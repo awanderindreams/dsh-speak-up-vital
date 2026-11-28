@@ -57,7 +57,16 @@ for (const 位置 of 位置们) {
   console.log('—— profile ' + 位置.profile);
   for (const f of 文件们) {
     try {
-      fs.copyFileSync(path.join(SRC, f), path.join(位置.lib, f));
+      const 目标 = path.join(位置.lib, f);
+      fs.copyFileSync(path.join(SRC, f), 目标);
+      if (f === 'client.js') {
+        // 客户端模块 id 必须等于**安装后的包名**，否则宿主会报
+        // "loaded without registering <包名> via __ModuleLoader__.load"
+        const 包名 = JSON.parse(fs.readFileSync(path.join(path.dirname(位置.lib), 'package.json'), 'utf8')).name;
+        const 源 = fs.readFileSync(目标, 'utf8');
+        const 改 = 源.replace(/id: '[^']*',\n  factory:/, "id: '" + 包名 + "',\n  factory:");
+        if (改 !== 源) { fs.writeFileSync(目标, 改, 'utf8'); console.log('  客户端 id 改成 ' + 包名); }
+      }
       console.log('  同步 ' + f);
     } catch (e) {
       console.error('  同步失败 ' + f + '：' + e.message + '\n  （插件在跑时文件会被占用，先在 plugin_manager 里关掉它）');
