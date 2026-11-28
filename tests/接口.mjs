@@ -31,6 +31,7 @@ const 基 = api.快照(现在)
 报('主情绪是担心', 基.主情绪.名字 === '担心', JSON.stringify(基.主情绪))
 报('说话指令不是空的', typeof 基.说话.指令 === 'string' && 基.说话.指令.length > 0, 基.说话.指令)
 报('还没注册维度时列表为空', Array.isArray(基.维度) && 基.维度.length === 0)
+报('摘要里不带 undefined', !String(基.摘要).includes('undefined') && String(基.摘要).includes('余额30'), 基.摘要)
 
 // —— 注册一个正向维度：醒度应该往上走 ——
 const 撤 = api.注册维度({ 名称: '精神', 权重: 1, 取值: () => 6 })
