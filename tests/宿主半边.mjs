@@ -108,7 +108,7 @@ const 她说话 = (多久以前毫秒 = 0) =>
   事件.get('session/event').forEach((cb) => cb({ id: 'sess-abc' }, { type: 'user/message', time: Date.now() - 多久以前毫秒, data: { source: { kind: 'user' } } }))
 
 // ---------- 基本 ----------
-报('注册了 6 条路由（state/save/roll/new-session/update/vital）', 路由.size === 6, [...路由.keys()].join(' '))
+报('注册了 7 条路由（state/save/roll/new-session/update/vital/mood）', 路由.size === 7, [...路由.keys()].join(' '))
 // 铺家底：第一次起来就把目录/空账本/默认配置补齐（只补空的，不动已有的）
 {
   const 应当有 = [
@@ -220,7 +220,7 @@ st = await 调('/dsh-speak-up/state')
   st.目标情况.length === 2 && st.目标情况.every((x) => x.活着 === true) && st.目标活着 === true)
 await 调('/dsh-speak-up/save', {
   目标会话: ['sess-abc'], 间隔分钟: 30, 近阈值分钟: 20, 近因子: 0.15,
-  远阈值分钟: 360, 远因子: 1.5, 试运行: true, 安静起: 1, 安静止: 8,
+  远阈值分钟: 360, 远因子: 1.5, 试运行: true, 安静起: 0, 安静止: 0, // 安静窗关掉：跑测试时是凌晨也别把这条挡住
   搭话冷却分钟: 0, // 这几条只验时机因子，先把冷却关掉，免得「刚开口过」插进来
   // ⚠ 这几条只验「时机因子」，所以两格命中线都显式给 100 —— 这样不管跑测试时是峰时还是谷时，
   //   基础命中线都是 100，期望值不会跟着时段变（**不依赖默认值，也不依赖真实时间**）
