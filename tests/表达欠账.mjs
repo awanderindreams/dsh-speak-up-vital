@@ -58,4 +58,13 @@ const 欠 = 未表达(样本, { 现在 })
   return String(欠账行(未表达(多, { 现在 })).length)
 })())
 
+报('单件事名字太长会被截短', (() => {
+  const 长 = [{ id: 'z', at: 天(3), what: '很长的一件事'.repeat(20), status: 'open', scores: { 担心: 3 } }]
+  const s = 欠账行(未表达(长, { 现在 }))
+  return s.length <= 60 && s.includes('…')
+})(), (() => {
+  const 长 = [{ id: 'z', at: 天(3), what: '很长的一件事'.repeat(20), status: 'open', scores: { 担心: 3 } }]
+  return String(欠账行(未表达(长, { 现在 })).length)
+})())
+
 console.log(`\n表达欠账 ${过} 项全过`)
