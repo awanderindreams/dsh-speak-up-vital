@@ -64,18 +64,9 @@ for (const 位置 of 位置们) {
       坏 += 1;
     }
   }
-  // 入口副本：package.json 的 main 可能指向 lib/host-030.js 这种快照文件
-  try {
-     const 入口 = path.join(位置.lib, 'host-030.js');
-     if (fs.existsSync(入口)) {
-       fs.copyFileSync(path.join(SRC, 'host.js'), 入口);
-       console.log('  刷新入口副本 host-030.js');
-     }
-  } catch (e) {
-    console.error('  入口副本刷新失败：' + e.message);
-    坏 += 1;
-  }
+  // 0.3.7 起 main 直接指向 lib/host.js，不再维护入口快照（旧 bug：快照落后导致装出来没新功能）
 }
+
 
 if (坏) process.exitCode = 1;
 console.log('完事。接着在 plugin_manager 里把 include:speak-up 关掉再打开。');
