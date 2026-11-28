@@ -1,3 +1,10 @@
+## 0.5.3 — 2026-11-29
+
+**兼容性加固：宿主少给一个服务时，别整条路由炸**
+
+- 🔧 新增 `服务(ctx, 名)`：`ctx.get` 不存在或抛错就返回 undefined；`/state` 原来会因为拿不到 `sessions` 直接回 `{"ok":false,"说":"ctx.get is not a function"}`。
+- 涉及四处：sessionController / workspaceRegistry / sessionTitle / sessions。
+
 ## 0.5.2 — 2026-11-29
 
 - 🐛 干净环境下摘要写成「现在：喜欢0」——没有任何情绪时应该是「现在：平」。
