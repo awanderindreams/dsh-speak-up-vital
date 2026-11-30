@@ -2,6 +2,9 @@
 //
 // 做法：造一个假 window.__ModuleLoader__ 接住模块，再用假 slots 记录 inject/register。
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const 源码 = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
 
 const 假的注册 = []
 const 假的注入 = []
@@ -75,5 +78,9 @@ const 假ctx = {
 // 没有 slots 的时候不能炸（有些宿主版本可能没这个服务）
 导出.apply({ get: () => undefined })
 报('拿不到 slots 时安静退出，不抛错', true)
+
+
+报('侧栏点击时现拿 layout（不在 apply 时缓存）', 源码.includes("onClick") && /onClick[\s\S]{0,200}ctx\.get\('layout'\)/.test(源码), '没找到点击时取 layout')
+报('拿不到 layout 时有提示', 源码.includes('拿不到 layout 服务'))
 
 console.log(`\n客户端注册 ${过} 项全过`)
